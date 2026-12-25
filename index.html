@@ -1,88 +1,118 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087f5b"><meta name="description" content="ROCKDVJ Health Tips bilingual content studio">
-<title>ROCKDVJ Health Tips</title><link rel="manifest" href="manifest.webmanifest">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROCKDVJ Health Tips</title>
 <style>
-:root{--g:#087f5b;--g2:#e9f6ef;--ink:#17231d;--muted:#65766d;--line:#dce8e1;--bg:#f4f8f5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{background:linear-gradient(120deg,#064d3b,#0c9870);color:white;padding:24px max(18px,calc((100% - 1080px)/2))}
-.brand{font-size:12px;font-weight:800;letter-spacing:2px;opacity:.85}h1{font-size:clamp(27px,5vw,40px);margin:4px 0}header p{margin:0;opacity:.9}
-main{max-width:1080px;margin:22px auto;padding:0 16px 45px}.warning{background:#fff8e6;border:1px solid #eed99e;border-radius:12px;padding:12px 14px;color:#684d13;font-size:13px;margin-bottom:18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:white;color:var(--ink);border-radius:30px;padding:9px 14px;cursor:pointer;font-weight:700}.tab.active{background:var(--g);color:white;border-color:var(--g)}
-.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #143d290c;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:14px 0 6px}.muted,.hint,.status{color:var(--muted);font-size:12px}
-label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}input[type=text],select,textarea{width:100%;border:1px solid #cbd9d0;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}
-textarea{min-height:105px;resize:vertical}input[type=file]{width:100%;padding:10px;border:1px dashed #9db9a8;border-radius:10px;background:#f8fcf9}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;background:var(--g);color:white;padding:10px 15px;border-radius:10px;font-weight:750;cursor:pointer}.btn.alt{background:var(--g2);color:#075c45;border:1px solid #cce2d5}.btn.dark{background:#26352d}.btn:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.preview audio,.preview video{width:100%;max-height:250px;margin-top:10px;background:#111;border-radius:10px}
-.output{min-height:280px}.pill{display:inline-block;background:var(--g2);color:#075c45;border-radius:30px;padding:3px 9px;font-size:11px;font-weight:800}
-small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{padding:20px 18px}}
-</style></head>
+body{font-family:Arial,sans-serif;background:#f2f5fa;margin:0;padding:18px;color:#172033}
+header{background:#142b55;color:white;padding:22px;border-radius:14px;text-align:center}
+.card{background:white;padding:18px;margin:16px 0;border-radius:12px;box-shadow:0 2px 8px #ccd2dd}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:1px solid #bbb;border-radius:8px;font-size:16px}
+button{background:#1459c7;color:white;border:0;font-weight:bold}
+#output{white-space:pre-wrap;line-height:1.6}
+iframe{width:100%;height:65vh;border:1px solid #ccc}
+small{color:#555}
+</style>
+</head>
 <body>
-<header><div class="brand">ROCKDVJ • CONTENT STUDIO</div><h1>Health Tips</h1><p>Tamil + English · Audio & Video · Shorts Script Studio</p></header>
-<main>
-<div class="warning"><b>Medical safety:</b> This app creates educational drafts, not diagnoses or treatment advice. Check every medical claim with trusted clinical sources and a qualified healthcare professional before publishing.</div>
-<nav class="tabs" aria-label="App sections">
-<button class="tab active" data-tab="writer">✍️ Script Writer</button><button class="tab" data-tab="media">🎧 Media Upload</button><button class="tab" data-tab="publish">🚀 Publish Pack</button>
-</nav>
-<section id="writer" class="panel active">
-<div class="grid">
-<div class="card">
-<h2>1. Create a Shorts script <span class="pill">30–60 sec</span></h2>
-<label for="topic">Health topic</label><input id="topic" type="text" placeholder="Example: Healthy sleep habits / நல்ல தூக்க பழக்கங்கள்">
-<div class="row"><div><label for="lang">Language</label><select id="lang"><option value="both">Tamil + English</option><option value="ta">Tamil only</option><option value="en">English only</option></select></div><div><label for="duration">Duration</label><select id="duration"><option>30</option><option selected>45</option><option>60</option></select></div></div>
-<label for="tone">Style</label><select id="tone"><option value="friendly">Friendly and simple</option><option value="energetic">Energetic presenter</option><option value="calm">Calm and informative</option></select>
-<label for="facts">Verified points / transcript</label><textarea id="facts" placeholder="Paste your verified points or transcript. Avoid unsupported medical claims."></textarea>
-<div class="actions"><button class="btn" id="makeScript">Generate script</button><button class="btn alt" id="reset">Clear</button></div>
-<p class="hint">Script drafting runs locally using a template. It is not an AI medical fact-checker.</p>
+<header>
+<h1>ROCKDVJ Health Tips</h1>
+<p>Tamil + English | Health Education</p>
+</header>
+
+<section class="card">
+<h2>🎬 Shorts Script Generator</h2>
+<input id="topic" placeholder="Enter health topic / உடல்நலத் தலைப்பு">
+<select id="duration">
+<option>30 seconds</option>
+<option>45 seconds</option>
+<option>60 seconds</option>
+</select>
+<select id="language">
+<option value="both">Tamil + English</option>
+<option value="ta">Tamil</option>
+<option value="en">English</option>
+</select>
+<button onclick="generate()">Generate Script</button>
+<div id="output"></div>
+<button onclick="copyScript()">Copy Script</button>
+<button onclick="downloadScript()">Download Script</button>
+</section>
+
+<section class="card">
+<h2>📚 PDF Upload & Reader</h2>
+<p>Select a PDF from your phone to read it here.</p>
+<input type="file" id="pdfFile" accept="application/pdf">
+<div id="pdfStatus"><small>No PDF selected.</small></div>
+<div id="pdfViewer"></div>
+<button onclick="clearPDF()">Close PDF</button>
+</section>
+
+<section class="card">
+<h2>📺 YouTube Details</h2>
+<div id="youtube">
+ROCKDVJ Health Tips | Subscribe, Like & Share
 </div>
-<div class="card">
-<h2>2. Script editor</h2><label for="script">Generated script</label><textarea id="script" class="output" placeholder="Your bilingual script appears here. You can edit it."></textarea>
-<div class="actions"><button class="btn" id="copyScript">Copy</button><button class="btn alt" id="saveScript">Download TXT</button><button class="btn dark" id="speak">▶ Read aloud</button><button class="btn alt" id="stopSpeak">Stop voice</button></div>
-<div id="voiceStatus" class="status">Voice playback uses speech voices available in your browser/device. Tamil voice availability varies.</div>
-</div></div></section>
-<section id="media" class="panel">
-<div class="grid">
-<div class="card"><h2>3. Upload audio or video</h2><label for="file">Choose media file</label><input id="file" type="file" accept="audio/*,video/*"><div id="fileInfo" class="status">No file selected.</div><div id="preview" class="preview"></div><p class="hint">Files are previewed locally in this browser. They are not sent to a server.</p></div>
-<div class="card"><h2>4. Add transcript or notes</h2><label for="notes">Transcript / key points</label><textarea id="notes" placeholder="Paste transcript text here, or type the main points from the recording."></textarea><div class="actions"><button class="btn" id="sendNotes">Use in script writer</button><button class="btn alt" id="clearNotes">Clear notes</button></div>
-<h3>Automatic transcription</h3><p class="muted">Automatic transcription from an uploaded file requires a speech-to-text engine. This free starter does not yet include that service. You can use your device's voice typing or an existing transcript and paste it above.</p></div>
-</div></section>
-<section id="publish" class="panel">
-<div class="grid">
-<div class="card"><h2>5. YouTube publishing pack</h2><p class="muted">Create editable title, description and hashtag suggestions from your topic.</p><label for="channelTopic">Topic / keyword</label><input id="channelTopic" type="text" placeholder="Example: Sleep health tips"><label for="channelLang">Language</label><select id="channelLang"><option value="both">Tamil + English</option><option value="ta">Tamil</option><option value="en">English</option></select><div class="actions"><button class="btn" id="makePack">Generate publishing pack</button></div></div>
-<div class="card"><h2>Publishing text</h2><label for="ytTitle">Title ideas</label><textarea id="ytTitle"></textarea><label for="ytDesc">Description</label><textarea id="ytDesc"></textarea><label for="ytTags">Hashtags</label><textarea id="ytTags"></textarea><div class="actions"><button class="btn alt" id="copyPack">Copy all</button></div></div>
-</div></section>
-<footer>ROCKDVJ Health Tips · Educational content only · Review before publishing</footer>
-</main>
+<button onclick="navigator.clipboard.writeText(document.getElementById('youtube').innerText)">Copy YouTube Text</button>
+</section>
+
+<p><small>Educational information only. Verify medical claims with reliable health sources and qualified healthcare professionals.</small></p>
+
 <script>
-const $=id=>document.getElementById(id);
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
-let mediaURL=null;
-$('file').addEventListener('change',e=>{const f=e.target.files[0];$('preview').replaceChildren();if(mediaURL)URL.revokeObjectURL(mediaURL);if(!f){$('fileInfo').textContent='No file selected.';return;}mediaURL=URL.createObjectURL(f);$('fileInfo').textContent=`${f.name} · ${(f.size/1048576).toFixed(2)} MB`;const el=document.createElement(f.type.startsWith('video/')?'video':'audio');el.controls=true;el.src=mediaURL;$('preview').append(el);});
-function buildScript(){
- const topic=$('topic').value.trim(),facts=$('facts').value.trim(),lang=$('lang').value,secs=$('duration').value;
- if(!topic&&!facts){alert('Enter a health topic or verified points first.');return;}
- const introTa=$('tone').value==='energetic'?'வணக்கம்! ஒரு முக்கியமான health tip உடனே தெரிந்துகொள்வோம்.':$('tone').value==='calm'?'வணக்கம். இன்று ஒரு பயனுள்ள ஆரோக்கியத் தகவலை அமைதியாகப் பார்ப்போம்.':'வணக்கம்! இன்று ஒரு எளிய health tip பார்க்கலாம்.';
- const introEn=$('tone').value==='energetic'?'Here is a quick and useful health tip!':$('tone').value==='calm'?'Let us look at one useful health-awareness point.':'Here is a simple health tip for today!';
- const body=facts||'இந்த தலைப்பைப் பற்றிய நம்பகமான மருத்துவ ஆதாரங்களைச் சரிபார்த்து, உறுதிப்படுத்தப்பட்ட தகவல்களை மட்டும் பகிருங்கள்.';
- const bodyEn=facts||'Share only information that has been checked against reliable medical sources.';
- const ta=`${introTa}\n\nதலைப்பு: ${topic||'ஆரோக்கிய விழிப்புணர்வு'}.\n\n${body}\n\nஒவ்வொருவரின் உடல்நிலையும் மாறுபடும். தனிப்பட்ட மருத்துவ ஆலோசனைக்கு தகுதியான மருத்துவரை அணுகுங்கள்.\n\nஇது பயனுள்ளதாக இருந்தால் ROCKDVJ Health Tips-ஐ பின்தொடருங்கள். நன்றி!`;
- const en=`${introEn}\n\nTopic: ${topic||'Health awareness'}.\n\n${bodyEn}\n\nHealth needs differ from person to person. For personal medical advice, speak with a qualified healthcare professional.\n\nFollow ROCKDVJ Health Tips for more. Thank you!`;
- $('script').value=lang==='ta'?ta:lang==='en'?en:`【தமிழ்】\n${ta}\n\n【ENGLISH】\n${en}`;
- $('voiceStatus').textContent=`Draft prepared for approximately ${secs} seconds. Adjust wording and speaking pace to fit the final duration.`;
+let currentScript="";
+let pdfURL="";
+
+function generate(){
+const topic=document.getElementById("topic").value.trim();
+const duration=document.getElementById("duration").value;
+const language=document.getElementById("language").value;
+if(!topic){alert("Please enter a topic");return;}
+
+let tamil=`வணக்கம்! இன்று நமது தலைப்பு: ${topic}.\n\nஇந்த தலைப்பைப் பற்றி எளிய முறையில் தெரிந்துகொள்வோம். நம்பகமான மருத்துவத் தகவல்களைப் பயன்படுத்துங்கள். சந்தேகம் இருந்தால் மருத்துவரை அணுகுங்கள்.\n\nROCKDVJ Health Tips. நன்றி!`;
+let english=`Welcome to ROCKDVJ Health Tips!\n\nToday's topic is ${topic}. Learn about this topic using reliable health information. For personal medical advice, consult a qualified healthcare professional.\n\nThank you for watching!`;
+
+currentScript=language==="ta"?tamil:language==="en"?english:tamil+"\n\n"+english;
+currentScript+="\n\nVideo duration: "+duration;
+document.getElementById("output").textContent=currentScript;
 }
-$('makeScript').onclick=buildScript;
-$('reset').onclick=()=>{['topic','facts','script'].forEach(x=>$(x).value='');$('voiceStatus').textContent='';};
-$('sendNotes').onclick=()=>{$('facts').value=$('notes').value;document.querySelector('[data-tab="writer"]').click();$('voiceStatus').textContent='Transcript/notes added to the script writer.';};
-$('clearNotes').onclick=()=>{$('notes').value='';};
-$('copyScript').onclick=async()=>{if(!$('script').value)return alert('Create or enter a script first.');try{await navigator.clipboard.writeText($('script').value);$('voiceStatus').textContent='Script copied.';}catch(e){$('script').select();$('voiceStatus').textContent='Select and copy the script.';}};
-$('saveScript').onclick=()=>{if(!$('script').value)return alert('No script to download.');const u=URL.createObjectURL(new Blob([$('script').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='ROCKDVJ-Health-Tips-Shorts.txt';a.click();URL.revokeObjectURL(u);};
-$('speak').onclick=()=>{if(!('speechSynthesis'in window))return alert('Speech playback is not supported in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('script').value);u.lang=$('lang').value==='ta'?'ta-IN':$('lang').value==='en'?'en-IN':'ta-IN';u.rate=1;speechSynthesis.speak(u);$('voiceStatus').textContent='Playing with an available device voice. For bilingual scripts, playback may need separate language sections.';};
-$('stopSpeak').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('voiceStatus').textContent='Voice playback stopped.';};
-$('makePack').onclick=()=>{const t=$('channelTopic').value.trim();if(!t)return alert('Enter a topic first.');const l=$('channelLang').value;const ta=l!=='en',en=l!=='ta';$('ytTitle').value=[ta?`${t} பற்றிய முக்கிய health tips | ROCKDVJ`:'',en?`${t} – Simple Health Tips | ROCKDVJ`:''].filter(Boolean).join('\n');$('ytDesc').value=`${ta?'இந்த வீடியோவில் '+t+' பற்றிய பொதுவான ஆரோக்கிய விழிப்புணர்வு தகவல்களைப் பகிர்கிறோம்.':'In this video, we share general health-awareness information about '+t+'.'}\n\nஇந்த வீடியோ மருத்துவ ஆலோசனைக்கு மாற்றாகாது. தனிப்பட்ட சந்தேகங்களுக்கு தகுதியான மருத்துவரை அணுகுங்கள்.\n\nSubscribe to ROCKDVJ Health Tips.`;$('ytTags').value='#ROCKDVJ #HealthTips #TamilHealth #HealthAwareness #HealthyLiving #YouTubeShorts';};
-$('copyPack').onclick=async()=>{const all=`TITLE IDEAS\n${$('ytTitle').value}\n\nDESCRIPTION\n${$('ytDesc').value}\n\nHASHTAGS\n${$('ytTags').value}`;try{await navigator.clipboard.writeText(all);alert('Publishing pack copied.');}catch(e){alert('Please select and copy the text manually.');}};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+function copyScript(){
+if(!currentScript){alert("Generate a script first");return;}
+navigator.clipboard.writeText(currentScript).then(()=>alert("Copied!"));
+}
+
+function downloadScript(){
+if(!currentScript){alert("Generate a script first");return;}
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([currentScript],{type:"text/plain"}));
+a.download="ROCKDVJ-Health-Tips.txt";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+document.getElementById("pdfFile").addEventListener("change",function(e){
+const file=e.target.files[0];
+if(!file)return;
+if(file.type!=="application/pdf"){alert("Please select a PDF file");return;}
+if(pdfURL)URL.revokeObjectURL(pdfURL);
+pdfURL=URL.createObjectURL(file);
+document.getElementById("pdfStatus").textContent="Selected: "+file.name;
+document.getElementById("pdfViewer").innerHTML="";
+const frame=document.createElement("iframe");
+frame.src=pdfURL;
+frame.title="PDF Reader";
+document.getElementById("pdfViewer").appendChild(frame);
+});
+
+function clearPDF(){
+if(pdfURL)URL.revokeObjectURL(pdfURL);
+pdfURL="";
+document.getElementById("pdfFile").value="";
+document.getElementById("pdfStatus").textContent="No PDF selected.";
+document.getElementById("pdfViewer").innerHTML="";
+}
+</script>
+</body>
+</html>
